@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="wingtravel.mapper.UserCollectMapper">
+
+    <!-- 获取用户收藏列表（分页） -->
+    <select id="getCollectListByUserId" resultType="wingtravel.pojo.Collect">
+        SELECT c.*, s.scene_name as sceneName, s.scene_place as scenePlace, s.scene_img as sceneImg
+        FROM collect c
+        LEFT JOIN scene s ON c.scene_id = s.scene_id
+        WHERE c.uid = #{uid}
+        <if test="sceneName != null and sceneName != ''">
+            AND s.scene_name LIKE CONCAT('%', #{sceneName}, '%')
+        </if>
+        ORDER BY c.create_time DESC
+    </select>
+
+    <!-- 获取收藏特定景点的用户性别统计 -->
+    <select id="getCollectUserGenderStats" resultType="wingtravel.pojo.GenderStats">
+        SELECT
+            CASE u.sex
+                WHEN 0 THEN 0
+                WHEN 1 THEN 1
+                ELSE 2
+                END as gender,
+            COUNT(*) as count
+        FROM collect c
+            JOIN user u ON c.uid = u.uid
+        WHERE c.scene_id = #{sceneId}
+          AND u.sex IS NOT NULL
+        GROUP BY gender
+        ORDER BY gender
+    </select>
+
+</mapper>

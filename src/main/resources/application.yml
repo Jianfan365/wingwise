@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/wingtravel
+    username: root
+    password: root
+  servlet:
+      multipart:
+        max-file-size: 100MB  # 单个文件
+        max-request-size: 200MB # 请求总大小
+        enabled: true
+  application:
+    name: spring-ai
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: deepseek-r1:7b
+  logging:
+      level:
+        org.springframework.ai.chat.client.advisor: debug
+        wingtravel.ai.chat.client.advisor: debug
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+

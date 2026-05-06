@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="wingtravel.mapper.AdminHotelMapper">
+    <!--    动态sql-->
+    <select id="GetHotelPage" resultType="wingtravel.pojo.Hotel">
+        select * from hotel
+        <where>
+            <if test="hotelName!=null">
+                hotel_name like CONCAT('%',#{hotelName},'%')
+            </if>
+        </where>
+    </select>
+</mapper>
